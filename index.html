@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SunriseSMP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  :root{
+    --sky-deep:#1a1b3a;
+    --sky-mid:#4a3d6b;
+    --sun-orange:#ff6b35;
+    --sun-gold:#ffb84d;
+    --pink:#ff8fa3;
+    --cream:#fff4e6;
+    --block-green:#5a9c4a;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--sky-deep);
+    color:var(--cream);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 55%, var(--sun-orange) 100%);
+    overflow:hidden;
+    padding:2rem;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 20%, #fff, transparent),
+      radial-gradient(2px 2px at 60% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 33% 45%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 60%, #fff, transparent);
+    opacity:.6;
+  }
+
+  .sun{
+    position:absolute;
+    bottom:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:220px; height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--sun-gold), var(--sun-orange) 70%);
+    box-shadow:0 0 80px 20px rgba(255,107,53,.5);
+    animation:rise 2.4s ease-out forwards;
+  }
+  @keyframes rise{
+    from{ bottom:-260px; opacity:0; }
+    to{ bottom:-90px; opacity:1; }
+  }
+
+  .blocks{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:70px;
+    display:flex;
+    z-index:2;
+  }
+  .blocks span{
+    flex:1;
+    background:var(--block-green);
+    border-top:6px solid #7bc766;
+    animation:pop .5s ease-out backwards;
+  }
+  .blocks span:nth-child(odd){ background:#4d8a3f; }
+  @keyframes pop{ from{transform:translateY(100%);} to{transform:translateY(0);} }
+
+  .hero-content{
+    position:relative;
+    z-index:3;
+  }
+
+  .eyebrow{
+    font-family:'Press Start 2P', monospace;
+    font-size:.6rem;
+    letter-spacing:.15em;
+    color:var(--pink);
+    margin-bottom:1.2rem;
+  }
+
+  h1{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(2rem, 7vw, 4.2rem);
+    line-height:1.3;
+    color:var(--cream);
+    text-shadow:0 4px 0 rgba(0,0,0,.25);
+  }
+  h1 span{ color:var(--sun-gold); }
+
+  .tagline{
+    margin-top:1.2rem;
+    font-size:1.15rem;
+    color:var(--cream);
+    opacity:.85;
+    max-width:34rem;
+  }
+
+  .ip-box{
+    margin-top:2.5rem;
+    display:inline-flex;
+    align-items:center;
+    gap:.8rem;
+    background:rgba(0,0,0,.35);
+    border:2px solid var(--sun-gold);
+    border-radius:10px;
+    padding:.9rem 1.4rem;
+    font-family:'Press Start 2P', monospace;
+    font-size:.85rem;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .ip-box:hover{ transform:translateY(-3px); background:rgba(0,0,0,.5); }
+  .ip-box small{ font-family:'Space Grotesk',sans-serif; font-size:.7rem; opacity:.7; display:block; margin-top:.3rem;}
+
+  /* SECTIONS */
+  section{
+    padding:5rem 1.5rem;
+    max-width:1000px;
+    margin:0 auto;
+  }
+
+  .section-label{
+    font-family:'Press Start 2P', monospace;
+    font-size:.7rem;
+    color:var(--sun-gold);
+    margin-bottom:1rem;
+    display:block;
+  }
+
+  h2{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(1.3rem,4vw,2rem);
+    margin-bottom:2rem;
+  }
+
+  .features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+  }
+  .feature{
+    background:var(--sky-mid);
+    border-radius:12px;
+    padding:1.6rem;
+    border-left:5px solid var(--sun-orange);
+  }
+  .feature h3{
+    font-size:1.1rem;
+    margin-bottom:.6rem;
+    color:var(--sun-gold);
+  }
+  .feature p{ font-size:.95rem; opacity:.85; line-height:1.5;}
+
+  footer{
+    text-align:center;
+    padding:3rem 1.5rem 4rem;
+    background:var(--sky-deep);
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .discord-btn{
+    display:inline-block;
+    margin-top:1rem;
+    background:var(--pink);
+    color:var(--sky-deep);
+    font-weight:700;
+    padding:.9rem 1.8rem;
+    border-radius:8px;
+    text-decoration:none;
+    transition:transform .15s ease;
+  }
+  .discord-btn:hover{ transform:translateY(-3px); }
+
+  footer small{ display:block; margin-top:2rem; opacity:.5; }
+
+  :focus-visible{ outline:3px solid var(--sun-gold); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <div class="hero-content">
+    <span class="eyebrow">NOW OPEN &mdash; SEASON 1</span>
+    <h1>SUNRISE<span>SMP</span></h1>
+    <p class="tagline">A survival Minecraft server built for players who want a fresh world, real economy, and a community that actually plays together.</p>
+    <div class="ip-box" id="ipBox" tabindex="0" role="button" aria-label="Copy server IP">
+      sunrisesmp.lagless.games
+      <small>tap to copy Java IP</small>
+    </div>
+    <div class="ip-box" id="bedrockIpBox" tabindex="0" role="button" aria-label="Copy Bedrock server IP" style="margin-top:1rem;">
+      91-GN05.LAX.lagless.gg:19147
+      <small>tap to copy Bedrock IP</small>
+    </div>
+  </div>
+  <div class="blocks">
+    <span style="animation-delay:.1s"></span><span style="animation-delay:.15s"></span>
+    <span style="animation-delay:.2s"></span><span style="animation-delay:.25s"></span>
+    <span style="animation-delay:.3s"></span><span style="animation-delay:.35s"></span>
+    <span style="animation-delay:.4s"></span><span style="animation-delay:.45s"></span>
+  </div>
+</section>
+
+<section>
+  <span class="section-label">01 &mdash; WHAT'S HERE</span>
+  <h2>Built for long-term survival</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>LifeSteal, Real Stakes</h3>
+      <p>Lose a fight, lose a heart. LifeStealZ keeps every encounter meaningful &mdash; earn hearts back, or find a way to buy them.</p>
+    </div>
+    <div class="feature">
+      <h3>Teams & Player Homes</h3>
+      <p>Squad up with Sunrise Teams and set homes anywhere with Sunrise Homes &mdash; build a base with your crew and get back to it instantly.</p>
+    </div>
+    <div class="feature">
+      <h3>Fair Anti-Cheat</h3>
+      <p>GrimAC shuts down cheating at the source for Java players, with Bedrock players covered too &mdash; every fight and every mine is legit no matter what platform you're on.</p>
+    </div>
+    <div class="feature">
+      <h3>Any Version, Any Platform</h3>
+      <p>Java or Bedrock, old version or new &mdash; jump in from anywhere, then talk to nearby players with Sunrise Voice Chat.</p>
+    </div>
+    <div class="feature">
+      <h3>Custom Items & Balanced Enchants</h3>
+      <p>Sunrise Crafting adds unique recipes you won't find in vanilla, with enchant caps in place to keep gear fair for everyone. Trading with villagers is quicker too &mdash; no more menu-clicking marathons.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="section-label">02 &mdash; ANNOUNCEMENTS</span>
+  <h2>Latest news</h2>
+  <div class="features" style="grid-template-columns:1fr;">
+    <div class="feature">
+      <h3>🔮 The End dimension is opening</h3>
+      <p>The dimensional locks on the Stronghold portal are officially scheduled to break down &mdash; portal activation is <strong>07/1/2026</strong>. Prepare your armor, brew your potions, and grab your ender pearls for the ultimate race to the Dragon Egg.</p>
+      <p style="margin-top:.8rem;">The Dragon Egg belongs strictly to the first player who grabs it &mdash; no griefing or stealing once claimed. End Cities stay completely untouched: no pre-looting or phase-bypass exploits. Bring slow-falling potions, water buckets, and bows &mdash; one wrong step is a long fall into the void.</p>
+    </div>
+    <div class="feature">
+      <h3>Join the Discord for updates and support</h3>
+      <p>All patch notes, downtime warnings, and event announcements get posted there first.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="section-label">JOIN THE COMMUNITY</span>
+  <h2 style="font-size:1.4rem;">Come watch the sun come up</h2>
+  <a class="discord-btn" href="https://discord.gg/26jxccDDxj" id="discordLink" target="_blank" rel="noopener">Join the Discord</a>
+  <small>&copy; 2026 SunriseSMP. Not affiliated with Mojang or Microsoft.</small>
+</footer>
+
+<script>
+  const ipBox = document.getElementById('ipBox');
+  function copyIP(){
+    navigator.clipboard.writeText('sunrisesmp.lagless.games').then(()=>{
+      const small = ipBox.querySelector('small');
+      const old = small.textContent;
+      small.textContent = 'copied!';
+      setTimeout(()=> small.textContent = old, 1500);
+    });
+  }
+  ipBox.addEventListener('click', copyIP);
+  ipBox.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' ') copyIP(); });
+
+  const bedrockBox = document.getElementById('bedrockIpBox');
+  function copyBedrockIP(){
+    navigator.clipboard.writeText('91-GN05.LAX.lagless.gg:19147').then(()=>{
+      const small = bedrockBox.querySelector('small');
+      const old = small.textContent;
+      small.textContent = 'copied!';
+      setTimeout(()=> small.textContent = old, 1500);
+    });
+  }
+  bedrockBox.addEventListener('click', copyBedrockIP);
+  bedrockBox.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' ') copyBedrockIP(); });
+</script>
+
+</body>
+</html>
